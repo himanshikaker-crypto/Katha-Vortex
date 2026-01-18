@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>कatha | Turning Websites into Stories</title>
+    <link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <style>
+        /* --- CORE WABI STYLING --- */
+        :root {
+            --parchment: #F7F3EB;
+            --paper-deep: #F0EDE5;
+            --ink: #2E2B27;
+            --ochre: #8C7355;
+            --h-yellow: rgba(235, 217, 180, 0.6);
+            --h-circle: rgba(140, 115, 85, 0.25);
+        }
+
+        * { box-sizing: border-box; -webkit-font-smoothing: antialiased; }
+
+        body {
+            background-color: var(--parchment);
+            color: var(--ink);
+            font-family: 'Spectral', serif;
+            margin: 0;
+            line-height: 1.8;
+            overflow-x: hidden;
+        }
+
+        /* Subtle Paper Grain Overlay */
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.05'/%3E%3C/svg%3E");
+            pointer-events: none;
+            z-index: 2000;
+        }
+
+        .container-narrow { max-width: 780px; margin: 0 auto; padding: 0 2rem; }
+
+        /* --- PERSPECTIVE SLIDER (The Floating Bookmark) --- */
+        .perspective-nav {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: white;
+            padding: 6px;
+            border-radius: 40px;
+            display: flex;
+            gap: 4px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.08);
+            border: 1px solid rgba(0,0,0,0.05);
+            z-index: 3000;
+            opacity: 0;
+            transition: opacity 1s ease 1s;
+        }
+        .perspective-nav.visible { opacity: 1; }
+
+        .p-btn {
+            padding: 8px 20px;
+            border: none;
+            background: transparent;
+            font-family: 'Spectral', serif;
+            font-size: 0.9rem;
+            cursor: pointer;
+            border-radius: 30px;
+            transition: all 0.4s;
+            color: var(--ink);
+        }
+        .p-btn.active { background: var(--ink); color: var(--parchment); }
+
+        /* --- SECTION REVEAL SYSTEM --- */
+        .scroll-reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 1.5s cubic-bezier(0.16, 1, 0.3, 1);
+            margin-bottom: 25vh;
+        }
+        .scroll-reveal.visible { opacity: 1; transform: translateY(0); }
+
+        /* --- DECORATIONS --- */
+        .wabi-highlight {
+            position: relative;
+            display: inline-block;
+        }
+        .wabi-highlight::after {
+            content: "";
+            position: absolute;
+            left: -2px;
+            bottom: 4px;
+            width: 0;
+            height: 40%;
+            background: var(--h-yellow);
+            z-index: -1;
+            transition: width 1s ease-out 0.8s;
+            border-radius: 2px;
+        }
+        .visible .wabi-highlight::after { width: calc(100% + 4px); }
+
+        .mark-circle {
+            position: relative;
+            z-index: 1;
+        }
+        .mark-circle::before {
+            content: "";
+            position: absolute;
+            inset: -8px -12px;
+            border: 2px solid var(--h-circle);
+            border-radius: 48% 52% 50% 50% / 50% 50% 48% 52%;
+            opacity: 0;
+            transform: scale(0.9) rotate(-3deg);
+            transition: all 0.8s ease-out 1s;
+        }
+        .visible .mark-circle::before { opacity: 1; transform: scale(1) rotate(0deg); }
+
+        /* --- MARGINALIA ICONS --- */
+        .deco-icon {
+            position: absolute;
+            opacity: 0;
+            transition: all 2s ease;
+            filter: sepia(0.5);
+            pointer-events: none;
+            font-style: normal;
+        }
+        .icon-1 { left: -140px; top: -10px; font-size: 3.5rem; }
+        .icon-2 { right: -140px; top: 50px; font-size: 2.8rem; }
+        
+        .visible .deco-icon {
+            opacity: 0.4;
+            animation: sway 7s ease-in-out infinite;
+        }
+        @keyframes sway { 0%, 100% { transform: translate(0,0) rotate(0deg); } 50% { transform: translate(10px, -15px) rotate(5deg); } }
+
+        /* --- TYPOGRAPHY --- */
+        .brand-wordmark { font-size: 7rem; font-weight: 800; margin: 15vh 0 5vh; line-height: 1; text-align: center; }
+        .whisper { font-style: italic; color: var(--ochre); font-size: 1.3rem; margin-bottom: 2rem; text-align: center; }
+        .headline { font-size: 2rem; font-weight: 400; text-align: center; }
+        .chapter-label { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.3em; color: var(--ochre); display: block; margin-bottom: 1.5rem; }
+        p { font-size: 1.6rem; }
+    </style>
+</head>
+<body>
+
+    <nav class="perspective-nav visible">
+        <button class="p-btn active">15-Year-Old</button>
+        <button class="p-btn">Expert</button>
+        <button class="p-btn">Founder</button>
+    </nav>
+
+    <div class="container-narrow">
+        
+        <section class="scroll-reveal" style="margin-bottom: 40vh; text-align: center;">
+            <p class="whisper">A story by Katha</p>
+            <h1 class="brand-wordmark">INGLU</h1>
+            <p class="headline">
+                The <span class="mark-circle">Zindagi</span> of a platform <br> 
+                explained just like a story.
+            </p>
+        </section>
+
+        <section class="scroll-reveal">
+            <span class="chapter-label">Chapter I: The Spark</span>
+            <i class="deco-icon icon-1">🪔</i>
+            <p>
+                INGLU koi boring website nahi hai. Think of it like a <span class="wabi-highlight">big shared notebook</span>, where everyone writes their wisdom so you don't start from zero.
+            </p>
+            <p style="margin-top: 3rem; font-size: 1.2rem; opacity: 0.7; font-style: italic;">
+                It was born because learning on the internet started to feel lonely and scattered.
+            </p>
+        </section>
+
+        <section class="scroll-reveal">
+            <span class="chapter-label">Chapter II: The Curious</span>
+            <i class="deco-icon icon-2">🌾</i>
+            <p>
+                It’s for students who want to learn without <span class="mark-circle">feeling stupid</span> for asking questions. At INGLU, questions are the seeds of everything.
+            </p>
+        </section>
+
+        <section class="scroll-reveal">
+            <span class="chapter-label">Chapter III: The Library</span>
+            <i class="deco-icon icon-1">✨</i>
+            <p>
+                Imagine a library where <span class="wabi-highlight">every book looks interesting</span>. You don’t have to rush. Pick one. Read slow. Grow slowly.
+            </p>
+        </section>
+
+        <section class="scroll-reveal">
+            <span class="chapter-label">Chapter IV: The Bridge</span>
+            <i class="deco-icon icon-2">🤝</i>
+            <p>
+                If it feels blurry right now, <span class="mark-circle">that is okay</span>. Understanding is a puzzle, and you are just holding the first piece. The bridge is being built under your feet.
+            </p>
+        </section>
+
+        <section class="scroll-reveal" style="text-align: center; padding-bottom: 20vh; border-top: 1px solid rgba(0,0,0,0.05); padding-top: 10vh;">
+            <p class="whisper">And that’s the story of INGLU.</p>
+            <p style="font-size: 1rem; opacity: 0.5;">Translated from 1,240 lines of code into 4 chapters.</p>
+        </section>
+
+    </div>
+
+    <script>
+        // Intersection Observer for All Scroll Effects
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.3 });
+
+        document.querySelectorAll('.scroll-reveal').forEach(el => observer.observe(el));
+    </script>
+</body>
+</html>

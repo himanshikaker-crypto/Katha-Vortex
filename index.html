@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>कatha | Your Web, Re-written</title>
+    <link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    
+
+    <div class="bookmark-bar"></div>
+    
+
+    <section class="hero">
+        <div class="content-wrapper scroll-reveal">
+            <div class="chapter-badge">Ch. 1</div>
+            <div class="icon-header">
+                <svg class="drawing-icon" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M20.24 12.24a6 6 0 0 0-8.49-8.49L5 10.5V19h8.5z"></path><line x1="16" y1="8" x2="2" y2="22"></line></svg>
+            </div>
+            <p class="prelude">The Arrival</p>
+            <h1 class="ink-logo"><span>क</span>atha</h1>
+            <h2 class="hero-statement">
+                The internet is a maze of data.<br> 
+                We turn it into a <span class="italic">bedtime story</span>.
+            </h2>
+            <div class="scroll-indicator">Scroll to begin</div>
+        </div>
+    </section>
+
+    <section class="story-builder">
+        <div class="content-wrapper scroll-reveal">
+            <div class="chapter-badge">Ch. 2</div>
+            <div class="icon-header center">
+                <svg class="drawing-icon" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><circle cx="12" cy="12" r="10"></circle><path d="M2 12h20"></path></svg>
+            </div>
+            <p class="section-label">The Setting</p>
+            
+            <div class="narrative-input-box">
+                <input type="text" class="url-field" placeholder="Paste a link to a world...">
+                <div class="mad-lib-sentence">
+                    I want a 
+                    <select class="story-select">
+                        <option>Professional</option>
+                        <option>Casual</option>
+                    </select>
+                    story that stays 
+                    <select class="story-select">
+                        <option>Brief</option>
+                        <option>Detailed</option>
+                    </select> 
+                    and focuses on 
+                    <select class="story-select">
+                        <option>Utility</option>
+                        <option>Vision</option>
+                    </select>.
+                </div>
+                <button class="generate-btn">Begin the Story</button>
+            </div>
+        </div>
+    </section>
+
+    <section class="library">
+        <div class="content-wrapper">
+            <div class="chapter-badge">Ch. 3</div>
+            <p class="section-label" style="text-align: center;">The Anthology</p>
+            
+            <div class="editorial-grid">
+                <div class="book-card scroll-reveal">
+                    <div class="book-meta">
+                        <svg class="drawing-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
+                        <p class="whisper">Codeforces</p>
+                        <h3>From a maze of syntax to a <span class="italic">clear path forward.</span></h3>
+                        <a href="#" class="read-link">Read Adaptation →</a>
+                    </div>
+                </div>
+
+                <div class="book-card scroll-reveal">
+                    <div class="book-meta">
+                        <svg class="drawing-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle></svg>
+                        <p class="whisper">Inglu</p>
+                        <h3>The community spirit, <span class="italic">distilled for the curious.</span></h3>
+                        <a href="kat.html" class="read-link">Read Adaptation →</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="future">
+        <div class="content-wrapper scroll-reveal">
+            <br>
+            <div class="chapter-badge">Ch. 4</div>
+            <p class="section-label">The Unwritten</p>
+            <br>
+            <div class="marginalia-box">
+                <h3>— Visual snapshot summaries</h3>
+                <h3>— Hover-based guided tooltips</h3>
+                <h3>—Auto-generated content cards</h3>
+
+            </div>
+            <footer class="fin">The End.</footer>
+        </div>
+    </section>
+
+    <script>
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    const svg = entry.target.querySelector('.drawing-icon');
+                    if(svg) svg.classList.add('animate-svg');
+                }
+            });
+        }, { threshold: 0.15 });
+
+        document.querySelectorAll('.scroll-reveal').forEach(el => observer.observe(el));
+
+        window.onscroll = function() {
+            let winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+            let height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            let scrolled = (winScroll / height) * 100;
+            document.querySelector(".bookmark-bar").style.width = scrolled + "%";
+        };
+    </script>
+</body>
+</html>
